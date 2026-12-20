@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>what broke in 2026: the outage quiz</title>
-<meta name="description" content="10 real outages from 2026. read what people saw, pick what broke, check the postmortem.">
+<meta name="description" content="10 real outages from 2026. read what people saw, pick what broke, then check the postmortem or news story.">
 <meta property="og:title" content="what broke in 2026? the outage quiz">
-<meta property="og:description" content="10 real outages from 2026. read what people saw, pick what broke, check the postmortem.">
+<meta property="og:description" content="10 real outages from 2026. read what people saw, pick what broke, then check the postmortem or news story.">
 <meta property="og:image" content="https://jyoti369.github.io/outage-quiz/og.png">
 <meta property="og:url" content="https://jyoti369.github.io/outage-quiz/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="what broke in 2026? the outage quiz">
-<meta name="twitter:description" content="10 real outages from 2026. read what people saw, pick what broke, check the postmortem.">
+<meta name="twitter:description" content="10 real outages from 2026. read what people saw, pick what broke, then check the postmortem or news story.">
 <meta name="twitter:image" content="https://jyoti369.github.io/outage-quiz/og.png">
 <meta name="theme-color" content="#0d1117">
 <style>
@@ -81,7 +81,7 @@ html.og #og { display: flex; flex-direction: column; justify-content: center; wi
 </header>
 <main>
   <section id="start">
-    <p id="intro">10 real outages from 2026. read what people saw, pick what broke, check the postmortem.</p>
+    <p id="intro">10 real outages from 2026. read what people saw, pick what broke, then check the postmortem or news story.</p>
     <div class="row"><button type="button" class="primary" id="go">start</button></div>
     <div id="count" class="muted" hidden></div>
   </section>
@@ -121,7 +121,7 @@ html.og #og { display: flex; flex-direction: column; justify-content: center; wi
 <div id="og" aria-hidden="true">
   <div class="k">the 2026 outage quiz</div>
   <div class="h">what broke<br>in <span>2026</span>?</div>
-  <div class="s">10 real outages from 2026. pick what broke, check the postmortem.</div>
+  <div class="s">10 real outages from 2026. pick what broke, then check the postmortem or news story.</div>
 </div>
 
 <script id="logic">
@@ -131,7 +131,7 @@ const QUESTIONS = [
     saw: 'some linux machines got empty answers from 1.1.1.1, and three cisco switch models pointed at it kept rebooting.',
     right: 'a memory-saving change moved the cname record after the a record',
     wrong: ['an expired dnssec key made every answer fail checks', 'a ddos attack flooded the resolver'],
-    why: 'glibc expects the cname first. a change to save cache memory flipped the order, lookups came back empty, and they rolled it back.',
+    why: 'glibc expects the cname first, but a change to save cache memory flipped the order, so lookups came back empty and they rolled it back.',
     src: [['cloudflare postmortem', 'https://blog.cloudflare.com/cname-a-record-order-dns-standards/']] },
   { date: '2026-01-24', service: 'gmail',
     saw: "for almost 5 hours on a saturday, new gmail came with a 'hasn't scanned this message for spam' banner, and some of it was up to 10 min late.",
@@ -143,7 +143,7 @@ const QUESTIONS = [
     saw: "tuesday evening in the us, 283,000+ reports on downdetector, and youtube's home page just would not show any videos.",
     right: 'the recommendations system broke, so no videos got picked to show',
     wrong: ['the video cdn went down, so files would not load', 'a database migration wiped the video index'],
-    why: 'youtube said its recommendations system broke, so nothing got picked to show. no deeper postmortem came out.',
+    why: 'youtube only said its recommendations system broke, so nothing got picked to show.',
     src: [['ktvu news report', 'https://www.ktvu.com/news/is-youtube-tv-down-thousands-experiencing-outage']] },
   { date: '2026-02-20', service: 'cloudflare (customer ip ranges)',
     saw: 'if your site sat on your own ip range behind cloudflare, it just timed out. the 1.1.1.1 website gave 403s, the dns was fine.',
@@ -154,35 +154,35 @@ const QUESTIONS = [
   { date: '2026-04-01', service: 'sbi upi, yono, net banking',
     saw: 'upi from sbi accounts failed, and sbi told people to use upi lite, the erupee app or an atm for a while.',
     right: 'a planned maintenance window ran over time',
-    wrong: ["upi's central switch went down for every bank", 'a buggy yono app update broke logins'],
+    wrong: ["a power cut at sbi's data center", 'a buggy yono app update broke logins'],
     why: "sbi's maintenance ran past its window and got extended to 12:30. upi, imps, yono and net banking all waited on it.",
     src: [['telangana today', 'https://telanganatoday.com/upi-services-disrupted-across-india-amid-sbi-maintenance']] },
   { date: '2026-05-07', service: 'coinbase (on aws us-east-1)',
     saw: 'for more than five hours coinbase users could not trade, and cme group and fanduel had problems that day too.',
     right: 'an aws data hall overheated and the matching engine lost quorum',
     wrong: ['a bad deploy corrupted the order book', "a ddos attack on coinbase's login page"],
-    why: "too hot in one aws data hall in virginia. that took 3 of coinbase's 5 matching engine nodes, so raft lost quorum and trading stopped.",
-    src: [['infoq on the coinbase postmortem', 'https://www.infoq.com/news/2026/06/coinbase-aws-failure-postmortem/'], ['itpro', 'https://www.itpro.com/infrastructure/aws-outage-explained-may-2026-data-center-overheating']] },
+    why: "too hot in one aws data hall in virginia, and that took 3 of coinbase's 5 matching engine nodes with it, so raft lost quorum, no trading.",
+    src: [['coinbase postmortem', 'https://www.coinbase.com/en-gb/blog/a-postmortem-of-our-may-7-2026-outage'], ['infoq', 'https://www.infoq.com/news/2026/06/coinbase-aws-failure-postmortem/'], ['itpro', 'https://www.itpro.com/infrastructure/aws-outage-explained-may-2026-data-center-overheating']] },
   { date: '2026-05-30', service: 'google workspace',
-    saw: 'for about 75 minutes gmail, docs, drive and meet either crawled or did not load. it was sunday morning here.',
+    saw: 'for about 75 minutes gmail, docs, drive and meet either crawled or did not load, on a saturday night us time.',
     right: 'a burst of fast config changes broke a core cluster service',
     wrong: ['an expired google sign-in certificate', 'an undersea cable cut near asia'],
-    why: 'config changes, lots, very fast. that broke a core cluster service in one region, and gmail, docs and meet run on top of it.',
+    why: 'config changes, lots and very fast, broke a core cluster service in one region, and gmail, docs and meet run on top of it.',
     src: [['google workspace incident report', 'https://www.google.se/appsstatus/dashboard/incidents/vagmms1y6yRxwg6RMQZp?hl=en']] },
   { date: '2026-08-17', service: 'github',
     saw: 'logins failed, and github.com, actions, the api, pull requests and copilot were broken or slow for nearly 8 hours.',
     right: 'record traffic, and one core component did not scale with it',
     wrong: ['a bad config push to the load balancers', 'a ddos attack on github.com'],
-    why: "traffic peaked, a core piece in their central us data center couldn't keep up. copilot clients retrying made it worse.",
+    why: "traffic peaked and a core piece in their central us data center couldn't keep up, and copilot clients retrying in a loop made it worse.",
     src: [['github blog', 'https://blog.github.com/news-insights/company-news/the-august-17-outage-and-the-work-ahead/']] },
   { date: '2026-11-12', service: 'outlook / exchange online',
     saw: 'most people could not get to their mailbox in outlook, and mail was late, for almost a full day.',
     right: 'a latent bug in gateway servers, set off by extra failover traffic',
     wrong: ['an expired certificate on outlook.com', 'a bad outlook app update'],
     why: 'a july fix had a latent bug, lock contention that eats cpu. teams failed over onto the same gateways, and 80%+ of them froze.',
-    src: [['microsoft incident report (pdf)', 'https://next.ink/wp-content/uploads/2026/11/PostIncidentReport.pdf']] },
+    src: [["microsoft's preliminary incident report (pdf, via next.ink)", 'https://next.ink/wp-content/uploads/2026/11/PostIncidentReport.pdf']] },
   { date: '2026-12-13', service: 'indigo (on microsoft azure)',
-    saw: "indigo's reservation systems had been down since the night before, so a monday at the airport with at least 280 flights cancelled.",
+    saw: "indigo's systems went down overnight with a microsoft outage, and by monday morning at least 280 flights were cancelled.",
     right: "an internal security scan set off a latent bug in azure's host agent",
     wrong: ["indigo's own data center lost power", "a bad update to indigo's booking app"],
     why: 'an internal azure security scan hit a latent bug that stopped the host agent on some servers, so storage went down in many regions.',
