@@ -1,0 +1,275 @@
+<title>what broke in 2026: the outage quiz</title>
+<meta name="description" content="10 real outages from 2026. read what people saw, pick what broke, check the postmortem.">
+<meta property="og:title" content="what broke in 2026? the outage quiz">
+<meta property="og:description" content="10 real outages from 2026. read what people saw, pick what broke, check the postmortem.">
+<meta property="og:image" content="__SITE__og.png">
+<meta property="og:url" content="__SITE__">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="what broke in 2026? the outage quiz">
+<meta name="twitter:description" content="10 real outages from 2026. read what people saw, pick what broke, check the postmortem.">
+<meta name="twitter:image" content="__SITE__og.png">
+<meta name="theme-color" content="#0d1117">
+<style>
+:root {
+  --bg: #0d1117; --surface: #161b22; --surface2: #1c2128; --border: #30363d;
+  --text: #e6edf3; --muted: #8b949e;
+  --green: #3fb950; --red: #f85149; --blue: #58a6ff; --on-blue: #0d1117;
+  color-scheme: dark light;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f6f8fa; --surface: #ffffff; --surface2: #f0f3f6; --border: #d0d7de; --text: #1f2328; --muted: #59636e; --green: #1a7f37; --red: #cf222e; --blue: #0969da; --on-blue: #ffffff; }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 16px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-wrap: anywhere; }
+main { max-width: 680px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; }
+header { text-align: center; padding: 1.2rem 1rem .2rem; }
+header h1 { font-size: 1.6rem; }
+header h1 span { color: var(--red); }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+[hidden] { display: none !important; }
+a { color: var(--blue); }
+p + p { margin-top: .6rem; }
+.muted { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+button, .btn { font: inherit; font-size: 1rem; padding: .6rem 1rem; min-height: 44px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+button:hover, .btn:hover { border-color: var(--blue); }
+.primary { background: var(--blue); border-color: var(--blue); color: var(--on-blue); font-weight: 700; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.top { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--surface2); margin: .4rem 0 1rem; overflow: hidden; }
+.bar div { height: 100%; background: var(--blue); width: 0; transition: width .2s; }
+.meta { font-size: .85rem; color: var(--muted); }
+.svc { font-size: 1.25rem; font-weight: 800; margin: .1rem 0 .5rem; }
+.saw { border-left: 3px solid var(--border); padding-left: .7rem; }
+.ask { font-weight: 700; margin: 1rem 0 .5rem; }
+#choices { display: grid; gap: .5rem; }
+#choices button { justify-content: flex-start; text-align: left; width: 100%; padding: .7rem .9rem; }
+#choices button .k { color: var(--muted); margin-right: .6rem; font-variant-numeric: tabular-nums; }
+#choices button.right { border-color: var(--green); background: color-mix(in srgb, var(--green) 15%, var(--surface2)); }
+#choices button.wrong { border-color: var(--red); background: color-mix(in srgb, var(--red) 15%, var(--surface2)); }
+#choices button:disabled { cursor: default; opacity: 1; }
+#choices button:disabled:not(.right):not(.wrong) { opacity: .55; }
+#reveal { margin-top: 1rem; }
+#verdictQ { font-weight: 800; }
+#verdictQ.ok { color: var(--green); }
+#verdictQ.no { color: var(--red); }
+.src { font-size: .9rem; }
+/* the score card is made to be screenshotted, so it keeps the same dark look in light mode */
+#card { container-type: inline-size; aspect-ratio: 16 / 9; background: #0d1117; color: #e6edf3; border: 2px solid #f85149; border-radius: 14px; padding: 4.5% 6%; display: flex; flex-direction: column; justify-content: space-between; }
+#card .k { font-size: 3.6cqw; color: #8b949e; }
+#card .k b { color: #e6edf3; }
+#card .s { font-size: 20cqw; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+#card .s span { color: #8b949e; font-size: 10cqw; }
+#card .v { font-size: 4.6cqw; font-weight: 700; }
+#card .f { font-size: 2.8cqw; color: #8b949e; display: flex; justify-content: space-between; gap: 1rem; }
+@media (max-width: 520px) { #card { aspect-ratio: 1; padding: 7%; } #card .k { font-size: 5cqw; } #card .s { font-size: 28cqw; } #card .s span { font-size: 14cqw; } #card .v { font-size: 6.4cqw; } #card .f { font-size: 4cqw; flex-direction: column; gap: 0; } main { padding: .7rem; } }
+footer { text-align: center; padding: 1.5rem 1rem 2rem; color: var(--muted); font-size: .85rem; }
+#count { margin-top: .8rem; font-size: .85rem; }
+#og { display: none; }
+html.og body > *:not(#og) { display: none !important; }
+html.og #og { display: flex; flex-direction: column; justify-content: center; width: 1200px; height: 630px; padding: 70px 90px; background: #0d1117; color: #e6edf3; border: 3px solid #f85149; }
+#og .k { color: #8b949e; font-size: 34px; }
+#og .h { font-size: 120px; font-weight: 800; line-height: 1.05; margin: 18px 0; }
+#og .h span { color: #f85149; }
+#og .s { font-size: 38px; }
+</style>
+<body>
+<header>
+  <h1>what broke in <span>2026</span></h1>
+</header>
+<main>
+  <section id="start">
+    <p id="intro">10 real outages from 2026. read what people saw, pick what broke, check the postmortem.</p>
+    <div class="row"><button type="button" class="primary" id="go">start</button></div>
+    <div id="count" class="muted" hidden></div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="top"><span id="prog"></span><span id="sofar"></span></div>
+    <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+    <div class="meta" id="qDate"></div>
+    <div class="svc" id="qSvc"></div>
+    <p class="saw"><span class="muted">what people saw: </span><span id="qSaw"></span></p>
+    <p class="ask" id="ask">what broke?</p>
+    <div id="choices" role="group" aria-labelledby="ask"></div>
+    <div id="reveal" hidden>
+      <p id="verdictQ" role="status"></p>
+      <p id="why"></p>
+      <p class="src" id="src"></p>
+      <div class="row"><button type="button" class="primary" id="next">next</button></div>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <div id="card">
+      <div class="k"><b>2026 outage quiz</b></div>
+      <div class="s" id="cScore">0<span>/10</span></div>
+      <div class="v" id="cVerdict"></div>
+      <div class="f"><span>jyoti369.github.io/outage-quiz</span><span>@debojyoti_0_o</span></div>
+    </div>
+    <div class="row">
+      <a class="btn primary" id="shareX" target="_blank" rel="noopener">share on x</a>
+      <button type="button" id="again">try again</button>
+    </div>
+  </section>
+</main>
+<footer>
+  made by <a href="https://x.com/debojyoti_0_o" rel="noopener">@debojyoti_0_o</a> · <a href="https://github.com/jyoti369/outage-quiz" rel="noopener">source on github</a>
+</footer>
+<div id="og" aria-hidden="true">
+  <div class="k">the 2026 outage quiz</div>
+  <div class="h">what broke<br>in <span>2026</span>?</div>
+  <div class="s">10 real outages from 2026. pick what broke, check the postmortem.</div>
+</div>
+
+<script id="logic">
+// right = what the source says broke. wrong = plausible causes that did not happen. every fact is from src.
+const QUESTIONS = [
+  { date: '2026-01-08', service: 'cloudflare 1.1.1.1 dns',
+    saw: 'some linux machines got empty answers from 1.1.1.1, and three cisco switch models pointed at it kept rebooting.',
+    right: 'a memory-saving change moved the cname record after the a record',
+    wrong: ['an expired dnssec key made every answer fail checks', 'a ddos attack flooded the resolver'],
+    why: 'glibc expects the cname first. a change to save cache memory flipped the order, lookups came back empty, and they rolled it back.',
+    src: [['cloudflare postmortem', 'https://blog.cloudflare.com/cname-a-record-order-dns-standards/']] },
+  { date: '2026-01-24', service: 'gmail',
+    saw: "for almost 5 hours on a saturday, new gmail came with a 'hasn't scanned this message for spam' banner, and some of it was up to 10 min late.",
+    right: 'a backend blip overloaded spam checks, then retries piled on',
+    wrong: ['a new spam model marked all mail as spam', 'an expired tls certificate blocked incoming mail'],
+    why: 'a short backend failure overloaded spam checks, then the retries piled on and turned it into a cascade.',
+    src: [['google workspace incident report', 'https://www.google.co.uk/appsstatus/dashboard/incidents/NNnDkY9CJ36annsfytjQ']] },
+  { date: '2026-02-17', service: 'youtube',
+    saw: "tuesday evening in the us, 283,000+ reports on downdetector, and youtube's home page just would not show any videos.",
+    right: 'the recommendations system broke, so no videos got picked to show',
+    wrong: ['the video cdn went down, so files would not load', 'a database migration wiped the video index'],
+    why: 'youtube said its recommendations system broke, so nothing got picked to show. no deeper postmortem came out.',
+    src: [['ktvu news report', 'https://www.ktvu.com/news/is-youtube-tv-down-thousands-experiencing-outage']] },
+  { date: '2026-02-20', service: 'cloudflare (customer ip ranges)',
+    saw: 'if your site sat on your own ip range behind cloudflare, it just timed out. the 1.1.1.1 website gave 403s, the dns was fine.',
+    right: 'a cleanup job sent an empty filter and the api read it as all prefixes',
+    wrong: ["another network hijacked cloudflare's routes", 'a fiber cut took out a big data center'],
+    why: 'cleanup job sends an empty pending_delete, api reads empty as everything, and 25% of byoip prefixes get withdrawn.',
+    src: [['cloudflare postmortem', 'https://blog.cloudflare.com/cloudflare-outage-february-20-2026/']] },
+  { date: '2026-04-01', service: 'sbi upi, yono, net banking',
+    saw: 'upi from sbi accounts failed, and sbi told people to use upi lite, the erupee app or an atm for a while.',
+    right: 'a planned maintenance window ran over time',
+    wrong: ["upi's central switch went down for every bank", 'a buggy yono app update broke logins'],
+    why: "sbi's maintenance ran past its window and got extended to 12:30. upi, imps, yono and net banking all waited on it.",
+    src: [['telangana today', 'https://telanganatoday.com/upi-services-disrupted-across-india-amid-sbi-maintenance']] },
+  { date: '2026-05-07', service: 'coinbase (on aws us-east-1)',
+    saw: 'for more than five hours coinbase users could not trade, and cme group and fanduel had problems that day too.',
+    right: 'an aws data hall overheated and the matching engine lost quorum',
+    wrong: ['a bad deploy corrupted the order book', "a ddos attack on coinbase's login page"],
+    why: "too hot in one aws data hall in virginia. that took 3 of coinbase's 5 matching engine nodes, so raft lost quorum and trading stopped.",
+    src: [['infoq on the coinbase postmortem', 'https://www.infoq.com/news/2026/06/coinbase-aws-failure-postmortem/'], ['itpro', 'https://www.itpro.com/infrastructure/aws-outage-explained-may-2026-data-center-overheating']] },
+  { date: '2026-05-30', service: 'google workspace',
+    saw: 'for about 75 minutes gmail, docs, drive and meet either crawled or did not load. it was sunday morning here.',
+    right: 'a burst of fast config changes broke a core cluster service',
+    wrong: ['an expired google sign-in certificate', 'an undersea cable cut near asia'],
+    why: 'config changes, lots, very fast. that broke a core cluster service in one region, and gmail, docs and meet run on top of it.',
+    src: [['google workspace incident report', 'https://www.google.se/appsstatus/dashboard/incidents/vagmms1y6yRxwg6RMQZp?hl=en']] },
+  { date: '2026-08-17', service: 'github',
+    saw: 'logins failed, and github.com, actions, the api, pull requests and copilot were broken or slow for nearly 8 hours.',
+    right: 'record traffic, and one core component did not scale with it',
+    wrong: ['a bad config push to the load balancers', 'a ddos attack on github.com'],
+    why: "traffic peaked, a core piece in their central us data center couldn't keep up. copilot clients retrying made it worse.",
+    src: [['github blog', 'https://blog.github.com/news-insights/company-news/the-august-17-outage-and-the-work-ahead/']] },
+  { date: '2026-11-12', service: 'outlook / exchange online',
+    saw: 'most people could not get to their mailbox in outlook, and mail was late, for almost a full day.',
+    right: 'a latent bug in gateway servers, set off by extra failover traffic',
+    wrong: ['an expired certificate on outlook.com', 'a bad outlook app update'],
+    why: 'a july fix had a latent bug, lock contention that eats cpu. teams failed over onto the same gateways, and 80%+ of them froze.',
+    src: [['microsoft incident report (pdf)', 'https://next.ink/wp-content/uploads/2026/11/PostIncidentReport.pdf']] },
+  { date: '2026-12-13', service: 'indigo (on microsoft azure)',
+    saw: "indigo's reservation systems had been down since the night before, so a monday at the airport with at least 280 flights cancelled.",
+    right: "an internal security scan set off a latent bug in azure's host agent",
+    wrong: ["indigo's own data center lost power", "a bad update to indigo's booking app"],
+    why: 'an internal azure security scan hit a latent bug that stopped the host agent on some servers, so storage went down in many regions.',
+    src: [['azure incident review', 'https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8'], ['inc42 on indigo', 'https://inc42.com/buzz/indigo-restores-systems-after-microsoft-azure-outage-around-12-of-flights-cancelled/']] },
+];
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+function fmtDate(d) { const [y, m, day] = d.split('-').map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; }
+function shuffle(a, rnd = Math.random) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function choices(q, rnd) { return shuffle([{ text: q.right, ok: true }, ...q.wrong.map(text => ({ text, ok: false }))], rnd); }
+function verdict(score, n) {
+  const f = n ? score / n : 0;
+  if (f === 1) return 'you could run on-call for these people.';
+  if (f >= 0.7) return 'you read postmortems for fun. same.';
+  if (f >= 0.4) return 'middle of the pack. go read the postmortems you missed.';
+  return "rough one. read the links, they're better than most tv.";
+}
+function shareText(score, n) { return `i got ${score}/${n} on the 2026 outage quiz`; }
+function shareUrl(score, n, site) { return 'https://x.com/intent/post?text=' + encodeURIComponent(shareText(score, n) + ' ' + site); }
+</script>
+
+<script>
+const $ = s => document.querySelector(s);
+if (location.hash === '#og') document.documentElement.classList.add('og');
+const COUNTER = 'https://abacus.jasoncameron.dev/OP/jyoti369-outage-quiz/plays', COUNT_MIN = 1;
+const COUNTS = /github\.io$/.test(location.hostname) && !navigator.webdriver;
+function counter(op) {
+  if (!COUNTS) return;
+  fetch(COUNTER.replace('OP', op), { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined })
+    .then(r => r.ok ? r.json() : null).then(d => {
+      if (op === 'get' && d && Number.isFinite(d.value) && d.value >= COUNT_MIN) { $('#count').hidden = false; $('#count').textContent = `${d.value.toLocaleString('en-US')} people finished it so far`; }
+    }).catch(() => {});
+}
+counter('get');
+let counted = false;
+
+const N = QUESTIONS.length;
+let qi = 0, score = 0, cur = [];
+function el(tag, attrs, text) { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+function show(id) { for (const s of ['start', 'quiz', 'end']) $('#' + s).hidden = s !== id; }
+function render() {
+  const q = QUESTIONS[qi];
+  $('#prog').textContent = `${qi + 1} / ${N}`;
+  $('#sofar').textContent = `${score} right so far`;
+  $('#barFill').style.width = (qi / N * 100) + '%';
+  $('#qDate').textContent = fmtDate(q.date);
+  $('#qSvc').textContent = q.service;
+  $('#qSaw').textContent = q.saw;
+  cur = choices(q);
+  const box = $('#choices'); box.textContent = '';
+  cur.forEach((c, i) => { const b = el('button', { type: 'button', 'data-i': i }); b.append(el('span', { class: 'k' }, i + 1), c.text); box.append(b); });
+  $('#reveal').hidden = true;
+}
+function answer(i) {
+  if (!$('#reveal').hidden || !cur[i]) return;
+  const q = QUESTIONS[qi], ok = cur[i].ok, btns = [...document.querySelectorAll('#choices button')];
+  if (ok) score++;
+  btns.forEach((b, j) => { b.disabled = true; if (cur[j].ok) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
+  const v = $('#verdictQ'); v.textContent = ok ? 'right.' : 'nope.'; v.className = ok ? 'ok' : 'no';
+  $('#why').textContent = q.why;
+  const s = $('#src'); s.textContent = 'source: ';
+  q.src.forEach(([t, u], j) => { if (j) s.append(document.createTextNode(', ')); s.append(el('a', { href: u, target: '_blank', rel: 'noopener' }, t)); });
+  $('#sofar').textContent = `${score} right so far`;
+  $('#next').textContent = qi + 1 < N ? 'next' : 'see my score';
+  $('#reveal').hidden = false;
+  $('#next').focus({ preventScroll: true });
+}
+function finish() {
+  $('#cScore').firstChild.textContent = score;
+  $('#cScore span').textContent = '/' + N;
+  $('#cVerdict').textContent = verdict(score, N);
+  $('#shareX').href = shareUrl(score, N, location.origin + location.pathname);
+  show('end');
+  if (!counted) { counted = true; counter('hit'); }
+  $('#shareX').focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+function start() { qi = 0; score = 0; show('quiz'); render(); document.querySelector('#choices button').focus({ preventScroll: true }); scrollTo(0, 0); }
+$('#go').onclick = start;
+$('#again').onclick = start;
+$('#choices').addEventListener('click', e => { const b = e.target.closest('button'); if (b) answer(+b.dataset.i); });
+$('#next').onclick = () => {
+  if (++qi < N) { render(); document.querySelector('#choices button').focus({ preventScroll: true }); $('#quiz').scrollIntoView({ block: 'start' }); }
+  else finish();
+};
+// keys 1-3 pick an answer while a question is open
+document.addEventListener('keydown', e => {
+  if ($('#quiz').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = +e.key; if (k >= 1 && k <= cur.length) { e.preventDefault(); answer(k - 1); }
+});
+</script>
+</body>
