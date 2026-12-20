@@ -4,3 +4,4 @@ NOTES.md
 node_modules/
 .DS_Store
 local-checks.mjs
+LAUNCH.md
